@@ -1,72 +1,76 @@
-# Web personal — Alexis Vásquez
+# Portafolio de Alexis Vásquez
 
-Página de una sola vista (hub personal) en HTML, CSS y JavaScript estático. Sin Node.js, sin backend, sin base de datos.
-Diseño: **Dark Editorial** (carbón + marfil, acento borgoña `#B3243A`, foto con fundido).
+Sitio de una sola página: <https://vasquez-sys97.github.io/av/>
 
-## Ver la página en local
+HTML, CSS y JavaScript estáticos. Sin paso de compilación ni backend.
 
-Desde la carpeta del proyecto:
+## Ver en local
 
 ```bash
 python -m http.server 8000
 ```
 
-Abrir <http://localhost:8000>. También se puede abrir `index.html` con doble clic, pero un servidor local es lo recomendable.
+Abrir <http://localhost:8000>. En local se muestran además los proyectos por completar.
 
 ## Estructura
 
 ```
-index.html              contenido, metadatos SEO y vista previa social
-css/styles.css          tokens de diseño (colores, tipografías) y estilos
-js/site.config.js       ← ENLACES de redes (editar aquí)
-js/main.js              renderiza los enlaces, año del footer, animaciones
-assets/img/             fotografía optimizada e imagen para compartir
-favicon.svg             ícono provisional (monograma AV)
+index.html                contenido, enlaces, metadatos SEO y Open Graph
+css/styles.css            tokens (colores, tipografías) y estilos
+js/campo.js               campo de datos del inicio y del cierre (WebGL propio)
+js/especialidades.js      las seis interacciones de especialidades
+js/proyectos.js           visuales de PDF2MD, cosechas y tablero
+js/main.js                navegación, criterio y animaciones de scroll
+js/vendor/                GSAP 3.15.1 y ScrollTrigger (copias locales)
+assets/fonts/             Space Grotesk, Inter, IBM Plex Mono (licencia OFL)
+assets/img/               retrato e imagen para compartir
 ```
+
+## Concepto
+
+«Datos con criterio de negocio», hecho visible: un campo de puntos ruidoso que se ordena
+según el criterio que fija el visitante. Al bajar, el orden se completa; al final, los mismos
+puntos se reúnen alrededor del cierre. El retrato repite la idea: de puntos a fotografía.
+
+| Uso | Valor |
+|---|---|
+| Fondo / fondo secundario | `#090909` / `#111111` |
+| Texto / texto secundario | `#F5F5F5` / `#B4B4B4`, `#888888` |
+| Acento / complemento | `#B2D235` / `#00B09A` |
+| Titulares, texto, datos | Space Grotesk, Inter, IBM Plex Mono |
 
 ## Qué editar
 
 | Quiero cambiar… | Dónde |
 |---|---|
-| Un enlace social o su orden | `js/site.config.js` (el que tiene `primary: true` es el destacado y el destino del botón principal) |
-| Textos (titular, descripción, identidad, frase del footer) | `index.html` |
-| Colores | variables `:root` al inicio de `css/styles.css` |
-| Fotografía | reemplazar `assets/img/alexis-1024.jpg` y `alexis-640.jpg` (cuadradas; el rostro debe quedar en el centro-superior) |
-| Imagen al compartir en redes | `assets/img/og-image.jpg` (1200×630) |
+| Textos y enlaces | `index.html` |
+| Agregar correo | `index.html`, lista `redes`: hay una línea comentada lista para completar |
+| Completar un proyecto | `index.html`, artículos con `data-borrador`: llenar los textos entre corchetes y quitar `data-borrador` y `hidden` |
+| Colores | `:root` en `css/styles.css`. El campo usa sus propios valores en `js/campo.js` |
 
-Nota: si se editan los enlaces en `site.config.js`, actualizar también el enlace de respaldo del bloque `<noscript>` en `index.html`.
+Los proyectos por completar no aparecen en el sitio publicado. Se ven en local o agregando
+`?borradores` a la dirección. El texto sí está en el código fuente: no escribir ahí nada confidencial.
 
-## Fotografía
+Los datos de las demostraciones son sintéticos.
 
-- Original (intacto, guardado fuera del repositorio): 1024×1024, 508 KB.
-- Copias optimizadas en `assets/img/`: 1024 px (72 KB) y 640 px (31 KB), calidad JPEG 82.
-- El rostro queda en el tercio superior; el recorte de escritorio (4:5) y de móvil (1:1) se hace con CSS (`object-position`), sin tocar el archivo.
+## Decisiones técnicas
 
-## Antes de publicar
-
-1. **Dominio:** en `index.html`, cambiar `og:image` y `twitter:image` a URLs absolutas (por ejemplo `https://tudominio.com/assets/img/og-image.jpg`) y agregar `og:url`. Sin esto, las vistas previas al compartir no cargan la imagen.
-2. **Fuentes:** se cargan desde Google Fonts (Instrument Serif e Inter). Para evitar la solicitud externa y mejorar la privacidad, se pueden descargar y servir desde `assets/fonts/`.
-3. **Foto en pantallas muy nítidas:** la fuente es de 1024 px. En monitores de alta densidad (retina) puede verse levemente suave; una foto original de mayor resolución lo resolvería.
-4. **Verificar los tres enlaces** a mano (ver abajo).
+- **Sin React ni Vite:** es una página estática, y GitHub Pages la publica desde la raíz de `main`.
+- **GSAP + ScrollTrigger:** animaciones de entrada y de scroll. **CSS:** microinteracciones.
+- **WebGL directo, sin Three.js:** el campo es una sola nube de puntos y no necesita una librería 3D.
+- **Sin MCP de animación:** Motion AI Kit y Subframe Motion MCP están orientados a proyectos con Motion/React.
+- **Accesibilidad:** controles nativos para teclado y toque; con `prefers-reduced-motion` no hay animación;
+  sin JavaScript o sin WebGL el contenido sigue visible.
+- **Móvil:** 3,432 puntos en vez de 11,400, menor resolución del lienzo y sin pila fija de proyectos.
 
 ## Publicar
 
-Es un sitio estático: sirve cualquier alojamiento estático.
+GitHub Pages usa la rama `main`, carpeta raíz. Unir la rama `rediseno-2026` a `main` publica el sitio:
 
-- **Vercel:** subir la carpeta a un repositorio de GitHub e importarlo en Vercel (Framework Preset: *Other*, sin comando de build, directorio de salida `.`). O arrastrar la carpeta en el panel de Vercel.
-- **Alternativas:** GitHub Pages, Netlify, Cloudflare Pages.
+```bash
+git switch main
+git merge rediseno-2026
+git push origin main
+```
 
-No se ha publicado nada. Los enlaces solo se harán públicos cuando se despliegue el sitio.
-
-## Estado de verificación (2026-11-05)
-
-Probado en navegador (Chromium del panel de la app):
-
-- Sin errores en consola; HTML, CSS, JS, imágenes y fuentes cargan.
-- Sin desplazamiento horizontal en 1440 px y 390 px; todos los enlaces miden ≥ 44 px de alto.
-- Orden de teclado: «Ir a las conexiones» → botón LinkedIn → «Ver todas las redes» → LinkedIn, Instagram, Facebook; foco visible (contorno marfil de 2 px).
-- Contraste (WCAG, calculado sobre los colores de diseño): texto 16,6:1, texto secundario 7,7:1, acento en texto 6,0:1, texto sobre botón 5,6:1 (AA ≥ 4,5).
-- Peso de la carga inicial sin fuentes: ≈ 88 KB.
-- Enlaces: Facebook (se resuelve a un perfil de nombre Alexis Vasquez) e Instagram (perfil @alexisvasquez96) cargan. LinkedIn muestra el muro de registro a visitantes sin sesión: no se pudo confirmar el contenido del perfil.
-
-No probado: `prefers-reduced-motion` en ejecución (la regla CSS existe), lector de pantalla, Safari/Firefox, ni la vista previa social en las plataformas reales (requiere dominio publicado).
+La versión anterior queda en el commit `18812ed`.
