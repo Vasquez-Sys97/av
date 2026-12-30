@@ -144,18 +144,6 @@
     });
   });
 
-  /* El proceso automático se ejecuta una vez al aparecer, para mostrar qué hace el botón. */
-  ScrollTrigger.create({ trigger: '[data-esp=automatizacion] .viz', start: 'top 75%', once: true, onEnter: function () { $('[data-esp=automatizacion] button').click(); } });
-
-  /* La conversión de PDF recorre la página una vez; después la controla el visitante. */
-  var pdf = $('#r-pdf'), paso = { v: 0 };
-  gsap.to(paso, {
-    v: 46, duration: 2.4, ease: 'power2.inOut',
-    onUpdate: function () { pdf.value = paso.v; pdf.dispatchEvent(new Event('input')); },
-    scrollTrigger: { trigger: '#viz-pdf', start: 'top 60%', once: true }
-  });
-  ['pointerdown', 'pointermove', 'keydown'].forEach(function (t) { $('#viz-pdf').addEventListener(t, function () { gsap.killTweensOf(paso); }, { once: true }); });
-
   document.fonts.ready.then(function () { ScrollTrigger.refresh(); });
   addEventListener('load', function () { ScrollTrigger.refresh(); });
 })();

@@ -5,7 +5,7 @@
   var MESES = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
   var pct = new Intl.NumberFormat('es-SV', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
 
-  var I = window.Iso;
+  var I = window.Iso, A = window.Auto;
 
   /* ----- PDF2MD: comparador entre la página y su Markdown ----- */
   (function () {
@@ -24,6 +24,7 @@
         poner(Math.round(Math.max(0, Math.min(1, (e.clientY - b.top) / b.height)) * 100));
       }
     });
+    A.vaiven(c, r, 4, 96, 12000, poner);
   })();
 
   /* ----- Matriz de cosechas: la altura de cada pieza es la mora ----- */
@@ -64,6 +65,19 @@
     var ir = I.animador([0], function (h) { celdas.forEach(function (d, j) { I.alzar(piezas[j], d.f, 1 + d.v * ESC * h[0]); }); });
     I.alVer(svg, function () { ir([1]); });
     pinta();
+
+    // Automático: cada cosecha madura mes a mes, de 1 a 12, y luego sigue la próxima.
+    var CRECE = 2200, PAUSA = 1500, reloj = CRECE, mesVisto = -1;
+    function madura(meses) { celdas.forEach(function (d, j) { if (d.i === sel) I.alzar(piezas[j], d.f, 1 + d.v * ESC * Math.max(0, Math.min(1, meses - d.m))); }); }
+    A.registrar(c, function (dt) {
+      reloj += dt;
+      if (reloj > CRECE + PAUSA) { madura(12); sel = (sel + 1) % datos.length; reloj = 0; mesVisto = -1; }
+      var n = datos[sel].length, meses = Math.min(1, reloj / CRECE) * n, m = Math.min(n - 1, Math.floor(meses));
+      if (mesVisto === n) return;
+      madura(meses);
+      if (m !== mesVisto) { mesVisto = m; pinta(celdas.findIndex(function (d) { return d.i === sel && d.m === m; })); }
+      if (meses >= n) mesVisto = n;
+    }, function () { if (reloj < CRECE) { madura(12); reloj = CRECE; } });
   })();
 
   /* ----- Tablero con filtro cruzado: anillo por producto y saldo por mes ----- */
@@ -138,5 +152,6 @@
     cols.forEach(function (q) { q.addEventListener('pointerover', function () { leer(+q.dataset.m); }); });
     elegir(0);
     I.alVer(c.querySelector('.dos'), function () { visto = true; ir(meta); });
+    A.pasos(c, 3200, function () { elegir((sel + 1) % 5); });
   })();
 })();

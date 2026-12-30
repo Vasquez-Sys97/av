@@ -5,7 +5,7 @@
 (function () {
   'use strict';
 
-  var I = window.Iso;
+  var I = window.Iso, A = window.Auto;
   var fmt = new Intl.NumberFormat('es-SV', { maximumFractionDigits: 1 });
 
   function rango(id, etiqueta, valor) {
@@ -62,7 +62,7 @@
       var ir = I.animador(dens.map(function () { return 2; }), function (h) { h.forEach(function (a, k) { I.alzar(barras[k], formas[k], a); }); });
       I.alVer(svg, function () { ir(dens.map(function (d) { return 2 + d / max * ALTO; })); });
       return function (v) {
-        var k = Math.round(v / 100 * N), y = (k - .5) * PASO, cola = 0;
+        var k = Math.round(v / 100 * N), y = (v / 100 * N - .5) * PASO, cola = 0;
         barras.forEach(function (b, j) { I.color(b, j >= k ? 'lima' : 'gris'); if (j >= k) cola += dens[j]; });
         plano.setAttribute('d', I.une([I.P(-42, y), I.P(42, y), I.P(42, y, 120), I.P(-42, y, 120)]) + 'Z');
         svg.insertBefore(plano, barras[k] || null);
@@ -98,6 +98,7 @@
       bots.forEach(function (b) { b.addEventListener('click', function () { ver(b.textContent); }); });
       ver('Zona');
       I.alVer(svg, function () { visto = true; ir(actual); });
+      A.pasos(caja, 3200, function () { var k = Object.keys(dim), n = [].findIndex.call(bots, function (b) { return b.getAttribute('aria-pressed') === 'true'; }); ver(k[(n + 1) % k.length]); });
     },
 
     // Flujo que se ejecuta paso a paso: cada estación se levanta al completarse.
@@ -119,7 +120,7 @@
         ir([0, 1, 2, 3, 4].map(function (i) { return i < n ? 30 : 14; }).concat(Math.max(0, n - 1)));
       }
       estado(0);
-      b.addEventListener('click', function () {
+      function ejecutar() {
         clearInterval(reloj);
         var n = 0;
         estado(0); p.textContent = 'En curso';
@@ -127,7 +128,9 @@
           estado(++n);
           if (n === 5) { clearInterval(reloj); p.innerHTML = '<b>5 de 5</b> pasos completados, sin intervención'; }
         }, 480);
-      });
+      }
+      b.addEventListener('click', ejecutar);
+      A.pasos(caja, 5400, ejecutar);
     },
 
     // Registros sucios que pasan a un solo formato.
@@ -139,13 +142,15 @@
         '</tbody></table><div class="fichas" style="margin-top:12px"><button type="button" aria-pressed="false">Normalizar</button></div><p class="mono" aria-live="polite">4 registros, 3 formatos de fecha distintos</p>';
       var tabla = caja.querySelector('table'), celdas = caja.querySelectorAll('td'), b = caja.querySelector('button'), p = caja.querySelector('p');
       p.textContent = '4 registros, cada fecha en un formato distinto';
-      b.addEventListener('click', function () {
+      function alternar() {
         var on = b.getAttribute('aria-pressed') !== 'true', datos = on ? limpio : sucio;
         b.setAttribute('aria-pressed', on);
         tabla.classList.toggle('limpia', on);
         celdas.forEach(function (c, i) { c.textContent = datos[Math.floor(i / 3)][i % 3]; });
         p.innerHTML = on ? '<b>3 registros únicos</b>, 1 duplicado detectado' : '4 registros, cada fecha en un formato distinto';
-      });
+      }
+      b.addEventListener('click', alternar);
+      A.pasos(caja, 3600, alternar);
     },
 
     // Relaciones entre palabras, como las que busca un modelo de lenguaje.
@@ -178,13 +183,16 @@
         b.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') ver(k); });
       });
       new ResizeObserver(function () { ver(act); }).observe(marco);
+      A.pasos(caja, 2000, function () { ver((act + 1) % pal.length); });
     }
   };
 
   document.querySelectorAll('[data-esp]').forEach(function (art) {
     var pinta = viz[art.dataset.esp](art.querySelector('.viz')), r = art.querySelector('input');
     if (!pinta) return;
-    r.addEventListener('input', function () { r.style.setProperty('--v', r.value + '%'); pinta(+r.value); });
-    pinta(+r.value);
+    function fija(v) { r.style.setProperty('--v', v + '%'); pinta(v); }
+    r.addEventListener('input', function () { fija(+r.value); });
+    fija(+r.value);
+    A.vaiven(art.querySelector('.viz'), r, art.dataset.esp === 'riesgo' ? 12 : 0, art.dataset.esp === 'riesgo' ? 85 : 100, 13000, fija);
   });
 })();
