@@ -10,7 +10,7 @@ HTML, CSS y JavaScript estáticos. Sin paso de compilación ni backend.
 python -m http.server 8000
 ```
 
-Abrir <http://localhost:8000>. En local se muestran además los proyectos por completar.
+Abrir <http://localhost:8000>.
 
 ## Estructura
 
@@ -46,11 +46,8 @@ puntos se reúnen alrededor del cierre. El retrato repite la idea: de puntos a f
 |---|---|
 | Textos y enlaces | `index.html` |
 | Agregar correo | `index.html`, lista `redes`: hay una línea comentada lista para completar |
-| Completar un proyecto | `index.html`, artículos con `data-borrador`: llenar los textos entre corchetes y quitar `data-borrador` y `hidden` |
+| Agregar un proyecto | `index.html`, sección `proyectos`: copiar un `<article class="proy">` y cambiar su contenido |
 | Colores | `:root` en `css/styles.css`. El campo usa sus propios valores en `js/campo.js` |
-
-Los proyectos por completar no aparecen en el sitio publicado. Se ven en local o agregando
-`?borradores` a la dirección. El texto sí está en el código fuente: no escribir ahí nada confidencial.
 
 Los datos de las demostraciones son sintéticos.
 

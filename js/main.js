@@ -12,11 +12,6 @@
 
   $('#anio').textContent = new Date().getFullYear();
 
-  /* ----- Proyectos por completar: visibles solo en local o con ?borradores ----- */
-  if (/^(localhost|127\.0\.0\.1|)$/.test(location.hostname) || /[?&]borradores/.test(location.search)) {
-    $$('[data-borrador]').forEach(function (a) { a.hidden = false; });
-  }
-
   /* ----- Menú móvil ----- */
   var nav = $('#nav'), menuBtn = $('#menu-btn');
   function menu(abrir) {
@@ -142,7 +137,7 @@
 
   /* Pila de proyectos: el panel anterior retrocede cuando llega el siguiente. */
   gsap.matchMedia().add('(min-width: 1000px) and (min-height: 700px)', function () {
-    var p = $$('.proy').filter(function (x) { return !x.hidden; });
+    var p = $$('.proy');
     p.forEach(function (panel, i) {
       gsap.from(panel.querySelector('.proy-viz'), { y: 90, ease: 'none', scrollTrigger: { trigger: panel, start: 'top bottom', end: 'top top', scrub: true } });
       if (p[i + 1]) gsap.to(panel.firstElementChild, { scale: .92, opacity: .15, ease: 'none', scrollTrigger: { trigger: p[i + 1], start: 'top bottom', end: 'top top', scrub: true } });

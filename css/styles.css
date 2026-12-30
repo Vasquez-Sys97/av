@@ -192,7 +192,6 @@ input[type=range]:hover::-webkit-slider-thumb { box-shadow: 0 0 0 11px rgba(178,
 .proy-txt > p:not(.mono) { color: var(--gris-claro); max-width: 46ch; font-size: 18px; }
 .proy-txt .btn { margin-top: 12px; }
 .proy-viz { display: flex; flex-direction: column; gap: 18px; }
-.vacio { min-height: 50svh; border: 2px dashed #555; place-content: center; text-align: center; color: var(--gris-claro); padding: 24px; }
 
 .hoja { position: relative; height: min(58svh, 540px); cursor: ns-resize; overflow: hidden; }
 .hoja > div { position: absolute; inset: 0; padding: clamp(22px, 3vw, 48px); overflow: hidden; }
