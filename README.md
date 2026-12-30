@@ -18,6 +18,7 @@ Abrir <http://localhost:8000>. En local se muestran además los proyectos por co
 index.html                contenido, enlaces, metadatos SEO y Open Graph
 css/styles.css            tokens (colores, tipografías) y estilos
 js/campo.js               campo de datos del inicio y del cierre (WebGL propio)
+js/iso.js                 piezas isométricas en SVG: prismas, sombras, texto sobre el piso
 js/especialidades.js      las seis interacciones de especialidades
 js/proyectos.js           visuales de PDF2MD, cosechas y tablero
 js/main.js                navegación, criterio y animaciones de scroll
@@ -59,6 +60,9 @@ Los datos de las demostraciones son sintéticos.
 - **GSAP + ScrollTrigger:** animaciones de entrada y de scroll. **CSS:** microinteracciones.
 - **WebGL directo, sin Three.js:** el campo es una sola nube de puntos y no necesita una librería 3D.
 - **Sin MCP de animación:** Motion AI Kit y Subframe Motion MCP están orientados a proyectos con Motion/React.
+- **Gráficos isométricos:** SVG propio, con el lenguaje visual de una infografía isométrica de Freepik como
+  referencia; no se incluye ningún archivo de ese paquete. Las alturas parten de cero y son proporcionales al dato.
+  Los colores de cada cara están en `css/styles.css` (`.lima`, `.verde`, `.claro`, `.medio`, `.gris`, `.oliva`).
 - **Accesibilidad:** controles nativos para teclado y toque; con `prefers-reduced-motion` no hay animación;
   sin JavaScript o sin WebGL el contenido sigue visible.
 - **Móvil:** 3,432 puntos en vez de 11,400, menor resolución del lienzo y sin pila fija de proyectos.
